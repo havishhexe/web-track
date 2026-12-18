@@ -2,6 +2,8 @@
 
 A minimal PostHog/Hotjar-style analytics tool: tracking snippet → ingestion API → SQLite → live dashboard.
 
+<img width="1636" height="1080" alt="Picsart_26-07-20_11-02-38-184" src="https://github.com/user-attachments/assets/0c4c88d5-3c92-4e6a-96a6-5b007e4acd18" />
+
 ## Run it
 
 ```
