@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vortex Dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Helvetica, Arial, sans-serif; background: #f5f5f7; color: #1d1d1f; margin: 0; padding: 32px 40px; }
+  h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 4px; }
+  .sub { font-size: 13px; color: #86868b; margin-bottom: 24px; display:flex;align-items:center;gap:16px; }
+  .sub .dot { width:6px;height:6px;border-radius:50%;background:#30d158;display:inline-block; }
+  .view-toggle { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 1px solid #e5e5ea; }
+  .view-toggle button { padding: 8px 20px; font-size: 13px; border: none; background: none; cursor: pointer; color: #86868b; border-bottom: 2px solid transparent; margin-bottom: -1px; font-family: inherit; }
+  .view-toggle button:hover { color: #1d1d1f; }
+  .view-toggle button.active { color: #007aff; border-bottom-color: #007aff; font-weight: 500; }
+  .hidden { display: none !important; }
+
+  .stat-row { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .stat-card { flex: 1; min-width: 120px; }
+  .stat-card .num { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .stat-card .label { font-size: 11px; color: #86868b; font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; }
+
+  .card { background: #fff; border: 1px solid #e5e5ea; border-radius: 10px; padding: 20px; }
+  .card h3 { font-size: 11px; color: #86868b; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 0; }
+  th { color: #86868b; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+  td { border-top: 1px solid #f0f0f2; }
+
+  .bar-wrap { display:flex; align-items:center; gap:8px; margin:3px 0; font-size:12px; }
+  .bar-wrap .lbl { width:60px; color:#86868b; flex-shrink:0; }
+  .bar-wrap .bar { height:6px; border-radius:3px; background:#f0f0f2; overflow:hidden; flex:1; }
+  .bar-wrap .bar div { height:100%; border-radius:3px; }
+  .bar-wrap .val { color:#1d1d1f; font-weight:500; width:30px; text-align:right; }
+
+  .export-btn { padding: 5px 12px; font-size: 11px; border: 1px solid #e5e5ea; border-radius: 6px; background: #fff; cursor: pointer; color: #86868b; font-family: inherit; }
+  .export-btn:hover { border-color: #007aff; color: #007aff; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+
+  .page-tabs { display: flex; gap: 0; margin-bottom: 10px; border-bottom: 1px solid #e5e5ea; align-items: center; }
+  .page-tabs button { padding: 6px 16px; font-size: 13px; border: none; background: none; cursor: pointer; color: #86868b; border-bottom: 2px solid transparent; margin-bottom: -1px; font-family: inherit; }
+  .page-tabs button:hover { color: #333; }
+  .page-tabs button.active { color: #007aff; border-bottom-color: #007aff; font-weight: 500; }
+  #heatmap-wrap { position: relative; width: 100%; overflow: auto; border: 1px solid #e5e5ea; border-radius: 8px; background: #fff; }
+  #heatmap-inner { position: relative; width: 100%; }
+  #heatmap-inner iframe { width: 100%; border: none; display: block; pointer-events: none; }
+  #heatmap-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+  .heat-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: rgba(239,68,68,0.45); transform: translate(-50%, -50%); }
+  .heat-dot::after { content: ''; position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; border-radius: 50%; background: rgba(239,68,68,0.15); transform: translate(-50%, -50%); }
+</style>
+</head>
+<body>
+
+<h1>Vortex</h1>
+
+<div class="view-toggle">
+  <button class="active" id="tab-stats" onclick="switchView('stats')">Dashboard</button>
+  <button id="tab-heatmap" onclick="switchView('heatmap')">Heatmap</button>
+</div>
+
+<div id="view-stats">
+  <div class="stat-row">
+    <div class="stat-card"><div class="num" id="st-pageviews">–</div><div class="label">Pageviews</div></div>
+    <div class="stat-card"><div class="num" id="st-sessions">–</div><div class="label">Sessions</div></div>
+    <div class="stat-card"><div class="num" id="st-clicks">–</div><div class="label">Clicks</div></div>
+    <div class="stat-card"><div class="num" id="st-bounce">–</div><div class="label">Bounce rate</div></div>
+    <div class="stat-card"><div class="num" id="st-duration">–</div><div class="label">Avg duration</div></div>
+    <div class="stat-card"><div class="num" id="st-eps">–</div><div class="label">Events/session</div></div>
+    <div class="stat-card"><div class="num" id="st-scroll">–</div><div class="label">Scroll depth</div></div>
+    <div class="stat-card"><div class="num" id="st-active">–</div><div class="label">Active now</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;">
+      <div>
+        <div style="color:#86868b;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;">Events over time</div>
+        <div style="color:#1d1d1f;font-size:26px;font-weight:600;letter-spacing:-0.02em;" id="chart-total">0</div>
+      </div>
+      <div id="chart-legend" style="display:flex;gap:14px;font-size:12px;"></div>
+    </div>
+    <canvas id="chart" style="width:100%;height:180px;"></canvas>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Top pages</h3>
+      <table id="top-pages"><thead><tr><th>Path</th><th>Views</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h3>Most clicked</h3>
+      <table id="top-targets"><thead><tr><th>Element</th><th>Clicks</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Scroll depth</h3>
+      <div id="scroll-dist"></div>
+    </div>
+    <div class="card">
+      <h3>Key metrics</h3>
+      <table id="key-metrics"><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <h3>Page performance · pandas</h3>
+    <p id="pandas-analytics-status" style="font-size:12px;color:#86868b;margin:0 0 10px;">Loading page analysis…</p>
+    <table id="pandas-pages">
+      <thead><tr><th>Page</th><th>Views</th><th>Visitors</th><th>Clicks</th><th>Avg scroll</th><th>Engagement rate</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="section-header">
+      <h3 style="margin:0;">Event feed</h3>
+      <button class="export-btn" onclick="exportAll()">Export CSV</button>
+    </div>
+    <table id="events">
+      <thead><tr><th>Type</th><th>Path</th><th>Target</th><th>Session</th><th>Time</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="view-heatmap" class="hidden">
+  <div class="page-tabs" id="page-tabs"></div>
+  <div id="heatmap-wrap">
+    <div id="heatmap-inner">
+      <iframe src="/test-site.html" id="heatmap-frame"></iframe>
+      <div id="heatmap-overlay"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SITE_ID = 'test-site';
+const PAGES = [
+  { label: 'Home', path: '/test-site.html' },
+  { label: 'Features', path: '/features.html' },
+  { label: 'Pricing', path: '/pricing.html' },
+  { label: 'Blog', path: '/blog.html' }
+];
+let currentPage = PAGES[0];
+let currentView = 'stats';
+
+// ----- view toggle -----
+function switchView(view) {
+  currentView = view;
+  document.getElementById('tab-stats').classList.toggle('active', view === 'stats');
+  document.getElementById('tab-heatmap').classList.toggle('active', view === 'heatmap');
+  document.getElementById('view-stats').classList.toggle('hidden', view !== 'stats');
+  document.getElementById('view-heatmap').classList.toggle('hidden', view !== 'heatmap');
+  if (view === 'heatmap') updateHeatmap();
+}
+
+// ----- page tabs for heatmap -----
+PAGES.forEach(p => {
+  const btn = document.createElement('button');
+  btn.textContent = p.label;
+  btn.onclick = () => switchPage(p);
+  document.getElementById('page-tabs').appendChild(btn);
+});
+
+const frame = document.getElementById('heatmap-frame');
+frame.addEventListener('load', () => {
+  try { frame.style.height = frame.contentWindow.document.documentElement.scrollHeight + 'px'; } catch (_) {}
+});
+
+function switchPage(page) {
+  currentPage = page;
+  document.querySelectorAll('.page-tabs button').forEach((btn, i) => {
+    btn.classList.toggle('active', PAGES[i] === page);
+  });
+  frame.src = page.path;
+}
+
+switchPage(currentPage);
+
+// ----- export to csv -----
+async function exportAll() {
+  const [stats, events] = await Promise.all([
+    fetch('/api/stats?siteId=' + SITE_ID).then(r => r.json()),
+    fetch('/api/events/export?siteId=' + SITE_ID).then(r => r.json())
+  ]);
+  const esc = v => { const s = String(v ?? ''); return s.includes(',') || s.includes('"') || s.includes('\n') ? '"' + s.replace(/"/g, '""') + '"' : s; };
+
+  const lines = [];
+  lines.push('=== Vortex Stats ===');
+  const sh = ['Metric','Value'];
+  const sr = [
+    ['Pageviews', stats.pageviews],
+    ['Sessions', stats.sessions],
+    ['Clicks', stats.clicks],
+    ['Bounce Rate %', stats.bounceRate],
+    ['Avg Duration (s)', stats.avgSessionDuration],
+    ['Events/Session', stats.eventsPerSession],
+    ['Avg Scroll %', stats.avgScrollPct],
+    ['Active Now', stats.activeSessions],
+    ['Scroll 0-25%', stats.scrollBuckets.low],
+    ['Scroll 25-50%', stats.scrollBuckets.midLow],
+    ['Scroll 50-75%', stats.scrollBuckets.midHigh],
+    ['Scroll 75-100%', stats.scrollBuckets.high]
+  ];
+  lines.push(sh.join(','));
+  sr.forEach(r => lines.push(r.map(v => esc(v)).join(',')));
+
+  lines.push('');
+  lines.push('=== Events ===');
+  const eh = ['Type','Path','Target','Scroll %','X','Y','Session','URL','Timestamp'];
+  lines.push(eh.join(','));
+  events.forEach(e => {
+    lines.push([
+      esc(e.type), esc(e.path), esc(e.target),
+      esc(e.scroll_pct != null ? e.scroll_pct : ''),
+      esc(e.x != null ? e.x : ''), esc(e.y != null ? e.y : ''),
+      esc(e.session_id), esc(e.url), esc(new Date(e.ts).toISOString())
+    ].join(','));
+  });
+
+  const csv = lines.join('\n');
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vortex-full.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+
+// ----- data fetching -----
+let lastClickPoints = [];
+
+function fmtDur(s) {
+  if (!s || s === 0) return '–';
+  if (s < 60) return Math.round(s) + 's';
+  if (s < 3600) return Math.floor(s / 60) + 'm ' + Math.round(s % 60) + 's';
+  return Math.floor(s / 3600) + 'h ' + Math.floor((s % 3600) / 60) + 'm';
+}
+
+async function refresh() {
+  const [statsRes, eventsRes] = await Promise.all([
+    fetch('/api/stats?siteId=' + SITE_ID).then(r => r.json()),
+    fetch('/api/events?siteId=' + SITE_ID + '&limit=40').then(r => r.json())
+  ]);
+
+  document.getElementById('st-pageviews').textContent = statsRes.pageviews;
+  document.getElementById('st-sessions').textContent = statsRes.sessions;
+  document.getElementById('st-clicks').textContent = statsRes.clicks;
+  document.getElementById('st-bounce').textContent = statsRes.bounceRate + '%';
+  document.getElementById('st-duration').textContent = fmtDur(statsRes.avgSessionDuration);
+  document.getElementById('st-eps').textContent = statsRes.eventsPerSession;
+  document.getElementById('st-scroll').textContent = statsRes.avgScrollPct + '%';
+  document.getElementById('st-active').textContent = statsRes.activeSessions;
+
+  const topBody = document.querySelector('#top-pages tbody');
+  topBody.innerHTML = (statsRes.topPages || []).map(p =>
+    `<tr><td>${p.path || '/'}</td><td>${p.views}</td></tr>`
+  ).join('') || '<tr><td colspan="2" style="color:#86868b;padding-top:10px;">No data yet</td></tr>';
+
+  const targetBody = document.querySelector('#top-targets tbody');
+  targetBody.innerHTML = (statsRes.topTargets || []).map(t =>
+    `<tr><td>${t.target}</td><td>${t.clicks}</td></tr>`
+  ).join('') || '<tr><td colspan="2" style="color:#86868b;padding-top:10px;">No data yet</td></tr>';
+
+  const sb = statsRes.scrollBuckets || {};
+  const smax = Math.max(sb.low, sb.midLow, sb.midHigh, sb.high, 1);
+  document.getElementById('scroll-dist').innerHTML = [
+    { label: '0–25%', val: sb.low, color: '#ff6b6b' },
+    { label: '25–50%', val: sb.midLow, color: '#ffa94d' },
+    { label: '50–75%', val: sb.midHigh, color: '#fcc419' },
+    { label: '75–100%', val: sb.high, color: '#51cf66' }
+  ].map(b => `
+    <div class="bar-wrap">
+      <span class="lbl">${b.label}</span>
+      <div class="bar"><div style="width:${(b.val / smax) * 100}%;background:${b.color};"></div></div>
+      <span class="val">${b.val}</span>
+    </div>
+  `).join('');
+
+  document.querySelector('#key-metrics tbody').innerHTML = [
+    { label: 'Active sessions', val: statsRes.activeSessions },
+    { label: 'Events / session', val: statsRes.eventsPerSession },
+    { label: 'Bounce rate', val: statsRes.bounceRate + '%' },
+    { label: 'Avg. duration', val: fmtDur(statsRes.avgSessionDuration) },
+    { label: 'Avg. scroll', val: statsRes.avgScrollPct + '%' }
+  ].map(m => `<tr><td style="color:#86868b;">${m.label}</td><td style="text-align:right;font-weight:500;">${m.val}</td></tr>`).join('');
+
+  const evBody = document.querySelector('#events tbody');
+  evBody.innerHTML = eventsRes.map(e => `
+    <tr>
+      <td style="color:${e.type==='click'?'#55c':e.type==='pageview'?'#282':e.type==='scroll'?'#a80':'#c55'}">${e.type}</td>
+      <td>${e.path || '–'}</td>
+      <td>${e.target || (e.scroll_pct != null ? e.scroll_pct + '%' : '–')}</td>
+      <td style="font-family:monospace;font-size:12px;">${e.session_id.slice(0, 8)}</td>
+      <td>${new Date(e.ts).toLocaleTimeString()}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" style="color:#86868b;padding-top:10px;">No events yet</td></tr>';
+
+  lastClickPoints = statsRes.clickPoints;
+  if (currentView === 'heatmap') updateHeatmap();
+}
+
+function updateHeatmap() {
+  const pageClicks = lastClickPoints.filter(p => p.path === currentPage.path);
+  const overlay = document.getElementById('heatmap-overlay');
+  overlay.innerHTML = '';
+  if (!pageClicks.length) return;
+  const containerW = document.getElementById('heatmap-inner').clientWidth || 1;
+  const frag = document.createDocumentFragment();
+  pageClicks.forEach(p => {
+    const dot = document.createElement('div');
+    dot.className = 'heat-dot';
+    dot.style.left = ((p.x / (p.vp_w || 1200)) * containerW) + 'px';
+    dot.style.top = p.y + 'px';
+    frag.appendChild(dot);
+  });
+  overlay.appendChild(frag);
+}
+
+// ----- stacked area chart -----
+const COLORS = { pageview: '#3b82f6', click: '#22c55e', scroll: '#f59e0b', form_focus: '#ec4899' };
+const TYPES = ['pageview', 'click', 'scroll', 'form_focus'];
+
+async function drawChart() {
+  const rows = await fetch('/api/events/timeseries?siteId=' + SITE_ID).then(r => r.json());
+  const canvas = document.getElementById('chart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+  const W = rect.width;
+  const H = rect.height;
+
+  if (!rows.length) {
+    document.getElementById('chart-total').textContent = '0';
+    document.getElementById('chart-legend').innerHTML = '';
+    return;
+  }
+
+  const hourMap = {};
+  rows.forEach(r => { if (!hourMap[r.hour]) hourMap[r.hour] = {}; hourMap[r.hour][r.type] = r.count; });
+  const hours = Object.keys(hourMap).sort();
+
+  let total = 0;
+  TYPES.forEach(t => { rows.forEach(r => { if (r.type === t) total += r.count; }); });
+  document.getElementById('chart-total').textContent = total.toLocaleString();
+  document.getElementById('chart-legend').innerHTML = TYPES.map(t => `<span style="color:${COLORS[t]}">${t}</span>`).join('');
+
+  const stacks = hours.map(h => TYPES.map(t => hourMap[h][t] || 0));
+  const maxVal = Math.max(...stacks.map(s => s.reduce((a, b) => a + b, 0)), 1);
+  const padL = 0, padR = 0, padT = 10, padB = 24;
+  const cW = W - padL - padR, cH = H - padT - padB;
+  ctx.clearRect(0, 0, W, H);
+
+  const colors = [[59,130,246],[34,197,94],[245,158,11],[236,72,153]];
+  for (let t = TYPES.length - 1; t >= 0; t--) {
+    const topPts = stacks.map((s, i) => ({ x: padL + (i / Math.max(hours.length - 1, 1)) * cW, y: padT + cH - (s.slice(0, t + 1).reduce((a, b) => a + b, 0) / maxVal) * cH }));
+    const botPts = t > 0 ? stacks.map((s, i) => ({ x: padL + (i / Math.max(hours.length - 1, 1)) * cW, y: padT + cH - (s.slice(0, t).reduce((a, b) => a + b, 0) / maxVal) * cH })) : stacks.map((_, i) => ({ x: padL + (i / Math.max(hours.length - 1, 1)) * cW, y: padT + cH }));
+    ctx.beginPath(); ctx.moveTo(topPts[0].x, topPts[0].y);
+    for (let i = 1; i < topPts.length; i++) { const cp = (topPts[i].x - topPts[i - 1].x) * 0.35; ctx.bezierCurveTo(topPts[i - 1].x + cp, topPts[i - 1].y, topPts[i].x - cp, topPts[i].y, topPts[i].x, topPts[i].y); }
+    for (let i = botPts.length - 1; i >= 0; i--) { if (i === botPts.length - 1) ctx.lineTo(botPts[i].x, botPts[i].y); else { const cp = (botPts[i].x - (botPts[i-1]?.x||0)) * 0.35; const n = botPts[i+1]; ctx.bezierCurveTo(n.x - cp, n.y, botPts[i].x + cp, botPts[i].y, botPts[i].x, botPts[i].y); } }
+    ctx.closePath(); ctx.fillStyle = `rgba(${colors[t][0]},${colors[t][1]},${colors[t][2]},0.55)`; ctx.fill(); ctx.strokeStyle = `rgba(${colors[t][0]},${colors[t][1]},${colors[t][2]},0.85)`; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+
+  const labelStep = Math.max(1, Math.floor(hours.length / 6));
+  ctx.fillStyle = '#86868b'; ctx.font = '11px Helvetica, Arial, sans-serif'; ctx.textAlign = 'center';
+  for (let i = 0; i < hours.length; i += labelStep) { ctx.fillText(hours[i].split(' ')[1], padL + (i / Math.max(hours.length - 1, 1)) * cW, H - 4); }
+}
+
+async function refreshPandasAnalytics() {
+  const status = document.getElementById('pandas-analytics-status');
+  const tbody = document.querySelector('#pandas-pages tbody');
+  try {
+    const response = await fetch('/api/analytics/pandas?siteId=' + encodeURIComponent(SITE_ID));
+    if (!response.ok) throw new Error('Request failed: ' + response.status);
+    const result = await response.json();
+    const pages = result.pages || [];
+    tbody.innerHTML = '';
+    pages.forEach(page => {
+      const row = document.createElement('tr');
+      [
+        page.path || '/',
+        page.views,
+        page.visitors,
+        page.clicks,
+        page.avg_scroll_pct + '%',
+        page.engagement_rate_pct + '%'
+      ].forEach(value => {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      tbody.appendChild(row);
+    });
+    status.textContent = pages.length
+      ? 'Engaged visitors are visitors with at least one click or scroll on that page.'
+      : 'No pageview data yet.';
+  } catch (error) {
+    console.error('Could not load pandas analytics:', error);
+    status.textContent = 'Pandas analytics unavailable. Install the Python requirements and check the server logs.';
+  }
+}
+
+refresh();
+drawChart();
+refreshPandasAnalytics();
+setInterval(refresh, 3000);
+setInterval(drawChart, 30000);
+setInterval(refreshPandasAnalytics, 30000);
+</script>
+</body>
+</html>

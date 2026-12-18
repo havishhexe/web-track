@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blog — Flowboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a2e; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 32px; padding: 18px 40px; border-bottom: 1px solid #f0f0f0; }
+  nav .logo { font-weight: 700; font-size: 18px; }
+  nav .links { display: flex; gap: 20px; margin-left: auto; }
+  nav .links a { font-size: 14px; color: #555; }
+  nav .links a:hover { color: #4f46e5; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; }
+  .btn-primary { background: #4f46e5; color: #fff; }
+  .btn-outline { background: transparent; border: 1px solid #ddd; color: #333; }
+  section { padding: 64px 40px; max-width: 800px; margin: 0 auto; }
+  section h1 { font-size: 36px; margin-bottom: 8px; }
+  section .subtitle { color: #666; font-size: 16px; margin-bottom: 40px; }
+  .post { padding: 24px 0; border-bottom: 1px solid #f0f0f0; }
+  .post:last-child { border-bottom: none; }
+  .post .meta { font-size: 12px; color: #aaa; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .post h2 { font-size: 20px; margin-bottom: 6px; }
+  .post h2 a:hover { color: #4f46e5; }
+  .post p { font-size: 14px; color: #666; line-height: 1.5; }
+  .post .tags { display: flex; gap: 8px; margin-top: 8px; }
+  .post .tags span { font-size: 11px; padding: 2px 10px; border-radius: 12px; background: #f4f4f6; color: #666; }
+  .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 32px; }
+  .pagination button { padding: 8px 16px; border: 1px solid #ddd; border-radius: 8px; background: #fff; cursor: pointer; font-size: 13px; }
+  .pagination button:hover { border-color: #4f46e5; color: #4f46e5; }
+  .newsletter { margin-top: 48px; padding: 32px; background: #f8f8ff; border-radius: 12px; text-align: center; }
+  .newsletter h3 { font-size: 18px; margin-bottom: 4px; }
+  .newsletter p { font-size: 14px; color: #666; margin-bottom: 16px; }
+  .newsletter form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .newsletter input { padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; width: 260px; font-size: 14px; }
+  footer { text-align: center; padding: 32px 40px; font-size: 13px; color: #999; border-top: 1px solid #f0f0f0; }
+  footer a { color: #666; margin: 0 10px; }
+  footer a:hover { color: #4f46e5; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/test-site.html" class="logo">Flowboard</a>
+  <div class="links">
+    <a href="/features.html">Features</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/test-site.html#signup" class="btn btn-primary" style="padding:7px 18px; font-size:13px;">Get Started</a>
+  </div>
+</nav>
+
+<section>
+  <h1>Blog</h1>
+  <p class="subtitle">Tips, stories, and updates from the Flowboard team.</p>
+
+  <div class="post">
+    <div class="meta">May 15, 2026 · 5 min read</div>
+    <h2><a href="#" onclick="alert('Demo — full article would open here.'); return false;">How we reduced our team's meeting time by 40%</a></h2>
+    <p>Async communication, clear ownership, and knowing when not to meet. Here's the system that worked for us.</p>
+    <div class="tags"><span>culture</span><span>productivity</span></div>
+  </div>
+
+  <div class="post">
+    <div class="meta">Apr 28, 2026 · 8 min read</div>
+    <h2><a href="#" onclick="alert('Demo — full article would open here.'); return false;">Introducing Timeline view: plan with confidence</a></h2>
+    <p>Our new Gantt-style timeline makes it easy to spot dependencies, adjust schedules, and keep everyone aligned.</p>
+    <div class="tags"><span>product</span><span>feature</span></div>
+  </div>
+
+  <div class="post">
+    <div class="meta">Apr 10, 2026 · 6 min read</div>
+    <h2><a href="#" onclick="alert('Demo — full article would open here.'); return false;">Building a remote-friendly docs culture</a></h2>
+    <p>Why writing things down is the highest-leverage habit your team can adopt — and how Flowboard docs make it easier.</p>
+    <div class="tags"><span>remote</span><span>docs</span></div>
+  </div>
+
+  <div class="post">
+    <div class="meta">Mar 22, 2026 · 4 min read</div>
+    <h2><a href="#" onclick="alert('Demo — full article would open here.'); return false;">5 kanban board mistakes and how to fix them</a></h2>
+    <p>Too many columns? No WIP limits? Here are the most common board anti-patterns we see — and how to avoid them.</p>
+    <div class="tags"><span>kanban</span><span>best practices</span></div>
+  </div>
+
+  <div class="post">
+    <div class="meta">Mar 5, 2026 · 3 min read</div>
+    <h2><a href="#" onclick="alert('Demo — full article would open here.'); return false;">Flowboard raises $12M Series A</a></h2>
+    <p>We're thrilled to announce our Series A led by Accel. Here's what we're building next.</p>
+    <div class="tags"><span>company</span><span>news</span></div>
+  </div>
+
+  <div class="pagination">
+    <button disabled style="opacity:0.5;">← Prev</button>
+    <button style="background:#4f46e5;color:#fff;border-color:#4f46e5;">1</button>
+    <button onclick="alert('Demo — pagination would load more posts.')">2</button>
+    <button onclick="alert('Demo — pagination would load more posts.')">3</button>
+    <button onclick="alert('Demo — pagination would load more posts.')">Next →</button>
+  </div>
+
+  <div class="newsletter">
+    <h3>Stay in the loop</h3>
+    <p>Get one email per month with our best posts, no spam.</p>
+    <form onsubmit="event.preventDefault(); alert('Demo — you would be subscribed!');">
+      <input type="email" placeholder="you@email.com" required>
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <a href="/test-site.html">Home</a>
+  <a href="/features.html">Features</a>
+  <a href="/pricing.html">Pricing</a>
+  <a href="/blog.html">Blog</a>
+  <br><br>
+  &copy; 2026 Flowboard. Demo site for Vortex analytics.
+</footer>
+
+<script src="/tracker.js" data-site-id="test-site"></script>
+</body>
+</html>

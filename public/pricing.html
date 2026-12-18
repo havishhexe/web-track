@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pricing — Flowboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a2e; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 32px; padding: 18px 40px; border-bottom: 1px solid #f0f0f0; }
+  nav .logo { font-weight: 700; font-size: 18px; }
+  nav .links { display: flex; gap: 20px; margin-left: auto; }
+  nav .links a { font-size: 14px; color: #555; }
+  nav .links a:hover { color: #4f46e5; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; text-align: center; }
+  .btn-primary { background: #4f46e5; color: #fff; }
+  .btn-outline { background: transparent; border: 1px solid #ddd; color: #333; }
+  section { padding: 64px 40px; max-width: 1000px; margin: 0 auto; }
+  section h1 { font-size: 36px; text-align: center; margin-bottom: 12px; }
+  section .subtitle { text-align: center; color: #666; font-size: 17px; margin-bottom: 48px; }
+  .toggle { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; font-size: 14px; }
+  .toggle button { padding: 6px 18px; border-radius: 20px; border: 1px solid #ddd; background: #fff; cursor: pointer; font-size: 13px; }
+  .toggle button.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .plan { border: 1px solid #eee; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; }
+  .plan.featured { border-color: #4f46e5; box-shadow: 0 4px 24px rgba(79,70,229,.12); position: relative; }
+  .plan.featured::before { content: "Most popular"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #4f46e5; color: #fff; font-size: 12px; font-weight: 600; padding: 3px 14px; border-radius: 12px; }
+  .plan .name { font-size: 18px; font-weight: 600; }
+  .plan .price { font-size: 36px; font-weight: 700; margin: 12px 0 4px; }
+  .plan .price span { font-size: 14px; font-weight: 400; color: #888; }
+  .plan .desc { font-size: 14px; color: #888; margin-bottom: 20px; }
+  .plan ul { list-style: none; padding: 0; flex: 1; }
+  .plan ul li { padding: 6px 0; font-size: 14px; color: #444; }
+  .plan ul li::before { content: "✓ "; color: #4f46e5; font-weight: 700; }
+  .plan .btn { margin-top: 24px; width: 100%; }
+  .faq { margin-top: 48px; }
+  .faq h3 { font-size: 20px; text-align: center; margin-bottom: 24px; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .faq-grid details { padding: 16px; border: 1px solid #eee; border-radius: 10px; cursor: pointer; }
+  .faq-grid summary { font-weight: 600; font-size: 14px; }
+  .faq-grid p { margin-top: 10px; font-size: 14px; color: #666; line-height: 1.4; }
+  footer { text-align: center; padding: 32px 40px; font-size: 13px; color: #999; border-top: 1px solid #f0f0f0; }
+  footer a { color: #666; margin: 0 10px; }
+  footer a:hover { color: #4f46e5; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/test-site.html" class="logo">Flowboard</a>
+  <div class="links">
+    <a href="/features.html">Features</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/test-site.html#signup" class="btn btn-primary" style="padding:7px 18px; font-size:13px;">Get Started</a>
+  </div>
+</nav>
+
+<section>
+  <h1>Simple, transparent pricing</h1>
+  <p class="subtitle">Start free. Upgrade when you need to.</p>
+
+  <div class="toggle">
+    <button id="toggle-monthly" class="active" onclick="setBilling('monthly')">Monthly</button>
+    <button id="toggle-yearly" onclick="setBilling('yearly')">Yearly <span style="color:#4f46e5;font-weight:600;">-20%</span></button>
+  </div>
+
+  <div class="plans">
+    <div class="plan">
+      <div class="name">Free</div>
+      <div class="price" id="price-free">$0<span>/mo</span></div>
+      <div class="desc">For small side projects</div>
+      <ul>
+        <li>Up to 5 users</li>
+        <li>3 boards</li>
+        <li>Basic kanban view</li>
+        <li>Community support</li>
+      </ul>
+      <button class="btn btn-outline" onclick="alert('Demo — this would start your free plan.')">Get started</button>
+    </div>
+    <div class="plan featured">
+      <div class="name">Pro</div>
+      <div class="price" id="price-pro">$19<span>/mo</span></div>
+      <div class="desc">For growing teams</div>
+      <ul>
+        <li>Unlimited users</li>
+        <li>Unlimited boards</li>
+        <li>Timeline & dependencies</li>
+        <li>Built-in docs</li>
+        <li>Integrations (Slack, GitHub, Figma)</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="btn btn-primary" onclick="alert('Demo — this would start your Pro trial.')" id="pro-cta">Start free trial</button>
+    </div>
+    <div class="plan">
+      <div class="name">Enterprise</div>
+      <div class="price" id="price-ent">$49<span>/mo</span></div>
+      <div class="desc">For organizations</div>
+      <ul>
+        <li>Everything in Pro</li>
+        <li>SSO & SAML</li>
+        <li>Audit logs</li>
+        <li>Dedicated account manager</li>
+        <li>99.99% SLA</li>
+        <li>Custom integrations</li>
+      </ul>
+      <button class="btn btn-outline" onclick="alert('Demo — our sales team would reach out.')">Contact sales</button>
+    </div>
+  </div>
+
+  <div class="faq">
+    <h3>Frequently asked questions</h3>
+    <div class="faq-grid">
+      <details><summary>Can I switch plans anytime?</summary><p>Yes — you can upgrade or downgrade at any time. Changes take effect immediately.</p></details>
+      <details><summary>Is there a free trial?</summary><p>Yes, the Pro plan comes with a 14-day free trial. No credit card required.</p></details>
+      <details><summary>What happens when I hit a limit?</summary><p>We'll notify you before you hit any limits and suggest the right plan upgrade.</p></details>
+      <details><summary>Do you offer discounts for nonprofits?</summary><p>Yes — we offer a 50% discount for verified nonprofit organizations. Contact us for details.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="/test-site.html">Home</a>
+  <a href="/features.html">Features</a>
+  <a href="/pricing.html">Pricing</a>
+  <a href="/blog.html">Blog</a>
+  <br><br>
+  &copy; 2026 Flowboard. Demo site for Vortex analytics.
+</footer>
+
+<script src="/tracker.js" data-site-id="test-site"></script>
+<script>
+function setBilling(period) {
+  document.getElementById('toggle-monthly').classList.toggle('active', period === 'monthly');
+  document.getElementById('toggle-yearly').classList.toggle('active', period === 'yearly');
+  if (period === 'yearly') {
+    document.getElementById('price-free').innerHTML = '$0<span>/yr</span>';
+    document.getElementById('price-pro').innerHTML = '$182<span>/yr</span>';
+    document.getElementById('price-ent').innerHTML = '$470<span>/yr</span>';
+  } else {
+    document.getElementById('price-free').innerHTML = '$0<span>/mo</span>';
+    document.getElementById('price-pro').innerHTML = '$19<span>/mo</span>';
+    document.getElementById('price-ent').innerHTML = '$49<span>/mo</span>';
+  }
+}
+</script>
+</body>
+</html>

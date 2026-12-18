@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Features — Flowboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a2e; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 32px; padding: 18px 40px; border-bottom: 1px solid #f0f0f0; }
+  nav .logo { font-weight: 700; font-size: 18px; }
+  nav .links { display: flex; gap: 20px; margin-left: auto; }
+  nav .links a { font-size: 14px; color: #555; }
+  nav .links a:hover { color: #4f46e5; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; }
+  .btn-primary { background: #4f46e5; color: #fff; }
+  .btn-outline { background: transparent; border: 1px solid #ddd; color: #333; }
+  section { padding: 64px 40px; max-width: 1000px; margin: 0 auto; }
+  section h1 { font-size: 36px; text-align: center; margin-bottom: 12px; }
+  section .subtitle { text-align: center; color: #666; font-size: 17px; margin-bottom: 48px; }
+  .feature-block { display: flex; gap: 48px; align-items: center; margin-bottom: 56px; }
+  .feature-block:nth-child(even) { flex-direction: row-reverse; }
+  .feature-block .text { flex: 1; }
+  .feature-block .text h3 { font-size: 22px; margin-bottom: 8px; }
+  .feature-block .text p { color: #666; line-height: 1.6; font-size: 15px; }
+  .feature-block .text ul { list-style: none; padding: 0; margin-top: 12px; }
+  .feature-block .text ul li { padding: 4px 0; font-size: 14px; color: #555; }
+  .feature-block .text ul li::before { content: "✓ "; color: #4f46e5; font-weight: 700; }
+  .feature-block .mock { flex: 1; height: 200px; background: #f4f4f8; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #bbb; font-size: 14px; border: 1px solid #eee; }
+  .demo-note { text-align: center; padding: 32px; background: #f8f8ff; border-radius: 12px; margin-top: 24px; }
+  .demo-note p { color: #666; font-size: 14px; }
+  footer { text-align: center; padding: 32px 40px; font-size: 13px; color: #999; border-top: 1px solid #f0f0f0; }
+  footer a { color: #666; margin: 0 10px; }
+  footer a:hover { color: #4f46e5; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/test-site.html" class="logo">Flowboard</a>
+  <div class="links">
+    <a href="/features.html">Features</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/test-site.html#signup" class="btn btn-primary" style="padding:7px 18px; font-size:13px;">Get Started</a>
+  </div>
+</nav>
+
+<section>
+  <h1>Features</h1>
+  <p class="subtitle">Everything you need to ship faster, with less friction.</p>
+
+  <div class="feature-block">
+    <div class="text">
+      <h3>Kanban boards</h3>
+      <p>Visual boards that adapt to how your team works. Custom columns, WIP limits, and drag-and-drop that actually feels good.</p>
+      <ul>
+        <li>Custom column presets</li>
+        <li>WIP limits per column</li>
+        <li>Swimlanes for teams</li>
+        <li>Drag-and-drop reordering</li>
+      </ul>
+    </div>
+    <div class="mock">📋 Board preview placeholder</div>
+  </div>
+
+  <div class="feature-block">
+    <div class="text">
+      <h3>Timeline & dependencies</h3>
+      <p>Map out your roadmap with an interactive timeline. Link tasks, set dependencies, and see the critical path at a glance.</p>
+      <ul>
+        <li>Gantt-style timeline view</li>
+        <li>Task dependencies</li>
+        <li>Milestone tracking</li>
+        <li>Auto-scheduling</li>
+      </ul>
+    </div>
+    <div class="mock">📊 Timeline preview placeholder</div>
+  </div>
+
+  <div class="feature-block">
+    <div class="text">
+      <h3>Built-in docs & wikis</h3>
+      <p>Write product specs, meeting notes, and team wikis without leaving Flowboard. Markdown support, with live preview.</p>
+      <ul>
+        <li>Markdown editor</li>
+        <li>Live preview</li>
+        <li>Nested pages</li>
+        <li>Search across docs</li>
+      </ul>
+    </div>
+    <div class="mock">📝 Docs editor placeholder</div>
+  </div>
+
+  <div class="demo-note">
+    <p>✨ Each feature page has its own tracking — open the dashboard and navigate around to see pageviews and clicks in real time.</p>
+  </div>
+</section>
+
+<footer>
+  <a href="/test-site.html">Home</a>
+  <a href="/features.html">Features</a>
+  <a href="/pricing.html">Pricing</a>
+  <a href="/blog.html">Blog</a>
+  <br><br>
+  &copy; 2026 Flowboard. Demo site for Vortex analytics.
+</footer>
+
+<script src="/tracker.js" data-site-id="test-site"></script>
+</body>
+</html>

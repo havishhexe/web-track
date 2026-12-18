@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flowboard — Project management, simplified</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a2e; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 32px; padding: 18px 40px; border-bottom: 1px solid #f0f0f0; }
+  nav .logo { font-weight: 700; font-size: 18px; }
+  nav .links { display: flex; gap: 20px; margin-left: auto; }
+  nav .links a { font-size: 14px; color: #555; }
+  nav .links a:hover { color: #4f46e5; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; }
+  .btn-primary { background: #4f46e5; color: #fff; }
+  .btn-primary:hover { background: #4338ca; }
+  .btn-outline { background: transparent; border: 1px solid #ddd; color: #333; }
+  .btn-outline:hover { border-color: #4f46e5; color: #4f46e5; }
+  .hero { padding: 80px 40px; text-align: center; max-width: 700px; margin: 0 auto; }
+  .hero h1 { font-size: 44px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+  .hero p { font-size: 18px; color: #666; margin: 16px 0 28px; line-height: 1.5; }
+  .hero .actions { display: flex; gap: 12px; justify-content: center; }
+  section { padding: 64px 40px; max-width: 1100px; margin: 0 auto; }
+  section h2 { font-size: 28px; text-align: center; margin-bottom: 40px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { padding: 28px; border: 1px solid #eee; border-radius: 12px; transition: box-shadow .15s; }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+  .card h3 { font-size: 16px; margin-bottom: 6px; }
+  .card p { font-size: 14px; color: #666; line-height: 1.5; }
+  .card .icon { font-size: 24px; margin-bottom: 10px; }
+  .testimonials { background: #f8f8ff; border-radius: 16px; padding: 48px 40px; margin: 0 40px; text-align: center; }
+  .testimonials blockquote { font-size: 18px; font-style: italic; color: #444; max-width: 600px; margin: 0 auto; line-height: 1.5; }
+  .testimonials cite { display: block; margin-top: 12px; font-size: 14px; font-style: normal; color: #888; }
+  .stats-row { display: flex; justify-content: center; gap: 48px; margin-top: 40px; flex-wrap: wrap; }
+  .stats-row .num { font-size: 32px; font-weight: 700; color: #4f46e5; }
+  .stats-row .lbl { font-size: 13px; color: #888; }
+  .cta-section { text-align: center; padding: 64px 40px; background: #1a1a2e; color: #fff; margin: 0; max-width: none; }
+  .cta-section h2 { color: #fff; }
+  .cta-section p { color: #aaa; margin-bottom: 24px; }
+  .cta-section .btn-primary { background: #fff; color: #1a1a2e; }
+  .cta-section .btn-primary:hover { background: #eee; }
+  footer { text-align: center; padding: 32px 40px; font-size: 13px; color: #999; border-top: 1px solid #f0f0f0; }
+  footer a { color: #666; margin: 0 10px; }
+  footer a:hover { color: #4f46e5; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/test-site.html" class="logo">Flowboard</a>
+  <div class="links">
+    <a href="/features.html">Features</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/test-site.html#signup" class="btn btn-primary" style="padding:7px 18px; font-size:13px;">Get Started</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Project management that doesn't get in the way</h1>
+  <p>Kanban boards, timelines, and docs — all in one place. Built for teams that want to move fast without the noise.</p>
+  <div class="actions">
+    <a href="/test-site.html#signup" class="btn btn-primary">Start free trial</a>
+    <a href="/features.html" class="btn btn-outline">See features</a>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div><div class="num">12k+</div><div class="lbl">teams onboard</div></div>
+  <div><div class="num">98%</div><div class="lbl">uptime</div></div>
+  <div><div class="num">4.8</div><div class="lbl">avg rating</div></div>
+</div>
+
+<section>
+  <h2>Everything your team needs</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="icon">📋</div>
+      <h3>Kanban boards</h3>
+      <p>Drag-and-drop cards, custom columns, WIP limits, and swimlanes to keep work flowing.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Timeline view</h3>
+      <p>Gantt-style timelines to map out milestones, dependencies, and deadlines.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Built-in docs</h3>
+      <p>Write specs, meeting notes, and wikis with a fast editor that supports markdown.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔔</div>
+      <h3>Smart notifications</h3>
+      <p>Get pinged only when something needs your attention. No noise.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔗</div>
+      <h3>Integrations</h3>
+      <p>Connect Slack, GitHub, Figma, and 50+ other tools you already use.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>Mobile apps</h3>
+      <p>Native iOS and Android apps so your team stays in sync on the go.</p>
+    </div>
+  </div>
+</section>
+
+<div class="testimonials">
+  <blockquote>"We switched from Asana to Flowboard and cut our meeting time in half. Everything just lives where it should."</blockquote>
+  <cite>— Sarah Chen, Product Lead at Ripple</cite>
+</div>
+
+<section id="signup">
+  <h2>Start your free trial</h2>
+  <p style="text-align:center;color:#888;margin-bottom:24px;">No credit card required. Full access for 14 days.</p>
+  <form onsubmit="event.preventDefault(); alert('Thanks! This is a demo — your trial would begin shortly.');" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+    <input type="email" name="email" placeholder="you@company.com" required style="padding:11px 16px;border:1px solid #ddd;border-radius:8px;width:260px;font-size:14px;">
+    <button type="submit" class="btn btn-primary" id="submit-btn">Get started</button>
+  </form>
+</section>
+
+<div class="cta-section">
+  <h2>Ready to simplify your workflow?</h2>
+  <p>Join thousands of teams already using Flowboard.</p>
+  <a href="/test-site.html#signup" class="btn btn-primary" id="hero-cta">Start free trial</a>
+</div>
+
+<footer>
+  <a href="/test-site.html">Home</a>
+  <a href="/features.html">Features</a>
+  <a href="/pricing.html">Pricing</a>
+  <a href="/blog.html">Blog</a>
+  <br><br>
+  &copy; 2026 Flowboard. Demo site for Vortex analytics.
+</footer>
+
+<script src="/tracker.js" data-site-id="test-site"></script>
+</body>
+</html>
